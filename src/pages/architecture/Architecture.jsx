@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ExternalLink, Loader2, Maximize2, Minimize2 } from 'lucide-react';
+import { ArrowLeft, Download, ExternalLink, Loader2, Maximize2, Minimize2 } from 'lucide-react';
 import usePageTitle from '../../hooks/usePageTitle';
 import useFullscreen from '../../hooks/useFullscreen';
+import useArchitecturePdf from '../../hooks/useArchitecturePdf';
 import { API_BASE_URL } from '../../constants/env';
 import { ROUTES } from '../../constants/routes';
 
@@ -20,6 +21,7 @@ const Architecture = () => {
   usePageTitle('Architecture');
   const [loaded, setLoaded] = useState(false);
   const fullscreen = useFullscreen();
+  const pdf = useArchitecturePdf(ARCHITECTURE_URL);
 
   return (
     <div className={`flex min-h-dvh flex-col ${DIAGRAM_BG} text-[#c3cad6]`}>
@@ -33,6 +35,13 @@ const Architecture = () => {
               <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" /> Full screen
             </button>
           )}
+          <button type="button" onClick={pdf.download} disabled={pdf.preparing}
+            title="Opens the print dialog — choose “Save as PDF”"
+            className="inline-flex items-center gap-1.5 hover:text-white disabled:cursor-wait disabled:opacity-60">
+            {pdf.preparing
+              ? <><Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" /> Preparing PDF…</>
+              : <><Download className="h-3.5 w-3.5" aria-hidden="true" /> Download PDF</>}
+          </button>
           <a href={ARCHITECTURE_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-white">
             Open in a new tab <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
